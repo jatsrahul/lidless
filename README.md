@@ -46,6 +46,20 @@ Click the icon to open the menu:
 
 Lidless starts by itself every time you log in. There is nothing else to set up.
 
+## Using it with Claude Code and the Claude app
+
+With Always On ticked, closing the lid only turns the screen off and locks it.
+The Mac itself, its Wi-Fi and every open app keep running, so Claude Code keeps
+working and the Claude desktop app stays reachable from your phone.
+
+For that to hold:
+
+- Leave the Claude app (or your terminal running Claude Code) open before you
+  close the lid. Lidless keeps the Mac awake; it does not open apps for you.
+- Stay on a network that does not need a new sign-in after a while.
+- Keep the Mac plugged in for long stretches, so the low battery pause never
+  kicks in.
+
 ## Built-in protection
 
 A closed laptop that stays awake can get warm and will drain its battery, so
