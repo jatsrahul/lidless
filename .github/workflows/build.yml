@@ -1,0 +1,48 @@
+name: Build check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and run on macOS
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the scripts
+        run: |
+          bash -n install.sh
+          bash -n uninstall.sh
+
+      - name: Compile only
+        run: |
+          ./install.sh --build-only
+          test -x build/Lidless.app/Contents/MacOS/Lidless
+          plutil -lint build/Lidless.app/Contents/Info.plist
+
+      - name: Full install
+        run: ./install.sh
+
+      - name: Lidless is running and sleep is switched off
+        run: |
+          sleep 10
+          pgrep -x Lidless
+          pmset -g | grep -i sleepdisabled
+          pmset -g | grep -i sleepdisabled | grep -q 1
+
+      - name: Uninstall puts everything back
+        run: |
+          ./uninstall.sh
+          sleep 2
+          if pgrep -x Lidless; then echo "still running"; exit 1; fi
+          test ! -e "$HOME/Applications/Lidless.app"
+          test ! -e /etc/sudoers.d/lidless
+          pmset -g | grep -i sleepdisabled | grep -q 0
